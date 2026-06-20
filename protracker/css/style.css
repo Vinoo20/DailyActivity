@@ -264,10 +264,7 @@ html, body {
 .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .grid-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
 .grid-4col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.dash-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
-.grid-2col > *, .grid-3col > *, .grid-4col > *, .dash-split-grid > * {
-  min-width: 0;
-}
+
 /* ===== STAT MINI CARDS ===== */
 .stat-mini {
   background: var(--bg-card);
@@ -451,7 +448,6 @@ canvas { display: block; }
   display: flex;
   gap: 10px;
   margin-top: 10px;
-  flex-wrap: wrap;
 }
 
 .mood-emoji-btn {
@@ -663,67 +659,10 @@ textarea.note-input:focus { border-color: var(--accent-secondary); }
 }
 .toast.show { transform: translateY(0); opacity: 1; }
 
-/* =====================================================
-   RESPONSIVE — DESKTOP > TABLET (≤1024px) > MOBILE (≤640px)
-===================================================== */
-
-@media (max-width: 1024px) {
-  .grid-4col { grid-template-columns: repeat(2, 1fr); }
-  .page-wrapper { padding: 22px; }
-}
-
+/* ===== RESPONSIVE PADDING ===== */
 @media (max-width: 900px) {
-  .sidebar { width: 60px; min-width: 60px; }
+  .grid-2col, .grid-3col, .grid-4col { grid-template-columns: 1fr; }
+  .sidebar { width: 56px; min-width: 56px; }
   .sidebar-brand, .nav-item span, .sidebar-username { display: none; }
-  .nav-item { justify-content: center; padding: 12px 0; }
-  .search-bar { width: 140px; }
-}
-
-@media (max-width: 640px) {
-  .grid-2col, .grid-3col, .grid-4col, .dash-split-grid, .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    width: 100%; min-width: 0;
-    height: 64px;
-    flex-direction: row;
-    z-index: 50;
-    box-shadow: 0 -2px 16px rgba(13,31,76,0.18);
-  }
-  .sidebar-brand, .sidebar-footer { display: none; }
-  .sidebar-nav { flex-direction: row; padding: 6px 6px; gap: 2px; flex: 1; }
-  .nav-item { flex-direction: column; flex: 1; gap: 3px; padding: 7px 2px; }
-  .nav-item span { display: block; font-size: 10px; }
-  .nav-item svg { width: 19px; height: 19px; }
-
-  .topbar { padding: 10px 16px; justify-content: space-between; }
-  .topbar-brand-mobile { display: block; }
-  .search-bar { display: none; }
-
-  .page-wrapper { padding: 16px; padding-bottom: 88px; }
-  .page-title { font-size: 21px; margin-bottom: 16px; }
-
-  .page-header-row { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .header-actions { width: 100%; justify-content: space-between; }
-
-  .donut-flex-row { flex-direction: column; align-items: center; text-align: center; }
-  .chart-donut { width: 170px; height: 170px; }
-  .legend-list { width: 100%; }
-
-  .flex-end-row .btn { width: 100%; justify-content: center; }
-
-  .social-footer { display: none; }
-  .modal { padding: 20px; }
-  .timeline-wrap { max-height: 55vh; }
-}
-
-@media (max-width: 380px) {
-  .page-title { font-size: 19px; }
-  .stat-mini { padding: 11px 12px; }
-  .stat-mini-value { font-size: 19px; }
-  .weekly-table th, .weekly-table td { padding: 7px 5px; font-size: 12px; }
-  .card { padding: 16px 14px; }
+  .nav-item { justify-content: center; padding: 12px; }
 }

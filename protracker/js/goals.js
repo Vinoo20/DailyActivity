@@ -44,8 +44,8 @@ function renderGoalsList() {
         <div class="progress-bar-wrap" style="height:10px">
           <div class="progress-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${color},${color}aa)"></div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap">
-          <input type="number" class="form-input" style="width:100px;flex-shrink:0;padding:6px 10px;font-size:13px"
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+          <input type="number" class="form-input" style="width:100px;padding:6px 10px;font-size:13px"
                  id="progress-input-${g.id}" placeholder="New value" min="0" max="${g.target}" value="${g.current}">
           <button class="btn btn-primary" style="padding:7px 14px;font-size:13px"
                   onclick="updateGoalProgress('${g.id}')">Update</button>
