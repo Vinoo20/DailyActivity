@@ -1,32 +1,32 @@
 // ===== GOALS PAGE =====
 
 function render_goals() {
-  renderGoalsList();
+    renderGoalsList();
 }
 
 function renderGoalsList() {
-  const goals = PT.store.get('goals', []);
-  const container = document.getElementById('goals-list');
-  if (!container) return;
-  container.innerHTML = '';
+    const goals = PT.store.get('goals', []);
+    const container = document.getElementById('goals-list');
+    if (!container) return;
+    container.innerHTML = '';
 
-  if (goals.length === 0) {
-    container.innerHTML = `
+    if (goals.length === 0) {
+        container.innerHTML = `
       <div style="text-align:center;padding:40px;color:var(--text-muted)">
         <div style="font-size:48px;margin-bottom:12px">🎯</div>
         <div style="font-size:15px;font-weight:600">No goals yet</div>
         <div style="font-size:13px;margin-top:4px">Click "+ Add Goal" to get started</div>
       </div>`;
-    return;
-  }
+        return;
+    }
 
-  goals.forEach(g => {
-    const pct = Math.min(100, Math.round((g.current / g.target) * 100));
-    const catColors = { academic: '#1a3a8f', physical: '#2abfbf', social: '#4f7af8', personal: '#b0c4ef' };
-    const color = catColors[g.category] || '#1a3a8f';
-    const deadlineStr = g.deadline ? new Date(g.deadline + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    goals.forEach(g => {
+                const pct = Math.min(100, Math.round((g.current / g.target) * 100));
+                const catColors = { academic: '#1a3a8f', physical: '#2abfbf', social: '#4f7af8', personal: '#b0c4ef' };
+                const color = catColors[g.category] || '#1a3a8f';
+                const deadlineStr = g.deadline ? new Date(g.deadline + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
 
-    container.innerHTML += `
+                container.innerHTML += `
       <div class="goal-card" id="gcard-${g.id}">
         <div class="goal-header">
           <div>
@@ -44,8 +44,8 @@ function renderGoalsList() {
         <div class="progress-bar-wrap" style="height:10px">
           <div class="progress-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${color},${color}aa)"></div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
-          <input type="number" class="form-input" style="width:100px;padding:6px 10px;font-size:13px"
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap">
+          <input type="number" class="form-input" style="width:100px;flex-shrink:0;padding:6px 10px;font-size:13px"
                  id="progress-input-${g.id}" placeholder="New value" min="0" max="${g.target}" value="${g.current}">
           <button class="btn btn-primary" style="padding:7px 14px;font-size:13px"
                   onclick="updateGoalProgress('${g.id}')">Update</button>
