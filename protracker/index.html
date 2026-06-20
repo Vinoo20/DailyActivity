@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTRACKER – Productivity Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">PROTRACKER</div>
+    <nav class="sidebar-nav">
+      <button class="nav-item" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="dailylog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Daily Log</span>
+      </button>
+      <button class="nav-item" data-page="statistics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Statistics</span>
+      </button>
+      <button class="nav-item" data-page="goals">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="7"/></svg>
+        <span>Goals</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">MT</div>
+      <span class="sidebar-username">Mahasiswa Teknik</span>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="search-bar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search..." />
+      </div>
+      <button class="topbar-btn" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="topbar-btn" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="topbar-btn" title="Logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </header>
+
+    <!-- ========================================
+         PAGE: DASHBOARD
+    ======================================== -->
+    <section id="page-dashboard" class="page-section hidden">
+      <div class="page-wrapper">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+          <h1 class="page-title" style="margin-bottom:0">Your Productivity <span>Hub</span></h1>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="date-range-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="dash-week-label">This Week</span>
+            </div>
+            <button class="btn btn-primary" onclick="openAddActivityModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add New Activity
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2col" style="margin-bottom:18px">
+          <!-- Weekly Activity Logger -->
+          <div class="card" style="grid-column:1/2">
+            <div class="card-title">Weekly Activity Logger</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Dynamic Activity Log (Weekly View)</p>
+            <div style="overflow-x:auto">
+              <table class="weekly-table">
+                <thead>
+                  <tr>
+                    <th style="min-width:160px">Activity Name</th>
+                    <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody id="weekly-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Productivity Trend -->
+          <div class="card">
+            <div class="card-title">Productivity Trend (Completion %)</div>
+            <div class="chart-container" style="height:240px">
+              <canvas id="chart-trend"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Stats + Activity Distribution -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px">
+          <div>
+            <div class="grid-4col" style="margin-bottom:18px">
+              <div class="stat-mini">
+                <div class="stat-mini-label">Total Logged</div>
+                <div class="stat-mini-value" id="stat-total-logged">0</div>
+                <div class="stat-mini-sub">Activities</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-label">Weekly Rate</div>
+                <div class="stat-mini-value" id="stat-completion">0%</div>
+                <div class="stat-mini-sub">Completion</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-label">Best Day</div>
+                <div class="stat-mini-value" id="stat-best-day">-</div>
+                <div class="stat-mini-sub">Most Productive</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-label">Streak</div>
+                <div class="stat-mini-value" id="stat-streak">0</div>
+                <div class="stat-mini-sub">Consistent</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Activity Distribution &amp; Focus Hours</div>
+              <div class="chart-container" style="height:200px">
+                <canvas id="chart-dist-dash"></canvas>
+              </div>
+            </div>
+          </div>
+          <!-- Donut -->
+          <div class="card">
+            <div class="card-title">Activity Distribution</div>
+            <div style="display:flex;align-items:center;gap:18px">
+              <div class="chart-container" style="height:200px;width:200px;flex-shrink:0">
+                <canvas id="chart-dist"></canvas>
+              </div>
+              <div id="dist-legend" class="legend-list" style="flex:1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PAGE: DAILY LOG
+    ======================================== -->
+    <section id="page-dailylog" class="page-section hidden">
+      <div class="page-wrapper">
+        <h1 class="page-title">Daily Log</h1>
+        <div class="grid-2col" style="align-items:start">
+          <!-- Timeline -->
+          <div class="card" style="padding-bottom:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div>
+                <div class="card-title" style="margin-bottom:2px">Your Daily Log</div>
+                <div style="font-size:12px;color:var(--text-muted)" id="log-date-display"></div>
+              </div>
+              <button class="btn btn-primary" onclick="openAddInstantModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Instant Activity
+              </button>
+            </div>
+            <div class="timeline-wrap">
+              <div class="timeline-grid" id="timeline-grid"></div>
+            </div>
+          </div>
+
+          <!-- Right Panel -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <!-- Add Instant Activity (top right) -->
+            <div style="display:flex;justify-content:flex-end">
+              <button class="btn btn-primary" onclick="openAddInstantModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Instant Activity
+              </button>
+            </div>
+
+            <!-- Quick Notes & Mood -->
+            <div class="card">
+              <div class="card-title">Quick Notes &amp; Mood Tracker</div>
+              <textarea class="note-input" id="daily-note" placeholder="Reflections on the day..."></textarea>
+              <button class="btn btn-primary" style="margin-top:8px;width:100%;justify-content:center" onclick="saveNote()">Save Note</button>
+              <div style="margin-top:14px">
+                <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px">Mood emojis</div>
+                <div class="mood-emojis">
+                  <button class="mood-emoji-btn" data-mood="😄" onclick="selectMood(this)">😄</button>
+                  <button class="mood-emoji-btn" data-mood="🙂" onclick="selectMood(this)">🙂</button>
+                  <button class="mood-emoji-btn" data-mood="😐" onclick="selectMood(this)">😐</button>
+                  <button class="mood-emoji-btn" data-mood="😔" onclick="selectMood(this)">😔</button>
+                  <button class="mood-emoji-btn" data-mood="😤" onclick="selectMood(this)">😤</button>
+                  <button class="mood-emoji-btn" data-mood="😞" onclick="selectMood(this)">😞</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Goals Progress -->
+            <div class="card">
+              <div class="card-title">Goals Progress</div>
+              <div id="goals-progress-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PAGE: STATISTICS
+    ======================================== -->
+    <section id="page-statistics" class="page-section hidden">
+      <div class="page-wrapper">
+        <h1 class="page-title">Productivity Analytics &amp; <span>Insights</span></h1>
+        <div class="grid-2col" style="margin-bottom:18px">
+          <!-- Donut -->
+          <div class="card">
+            <div class="card-title">Activity Time Distribution</div>
+            <div style="display:flex;align-items:center;gap:20px">
+              <div class="chart-container" style="height:200px;width:200px;flex-shrink:0">
+                <canvas id="stat-donut-chart"></canvas>
+              </div>
+              <div id="stat-donut-legend" class="legend-list" style="flex:1"></div>
+            </div>
+          </div>
+          <!-- Bar -->
+          <div class="card">
+            <div class="card-title">Daily Focus Hour Breakdown</div>
+            <div class="chart-container" style="height:240px">
+              <canvas id="stat-bar-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col" style="margin-bottom:18px">
+          <!-- Goal Progress -->
+          <div class="card">
+            <div class="card-title">Goal Progress Tracker</div>
+            <div class="chart-container" style="height:220px">
+              <canvas id="stat-goal-chart"></canvas>
+            </div>
+          </div>
+          <!-- Top Activities -->
+          <div class="card">
+            <div class="card-title">Top Activities by Duration</div>
+            <table class="data-table">
+              <thead>
+                <tr><th>#</th><th>Activity Name</th><th>Total Time</th><th>Category</th></tr>
+              </thead>
+              <tbody id="top-acts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="grid-4col">
+          <div class="stat-mini">
+            <div class="stat-mini-label">Monthly Completion Rate</div>
+            <div class="stat-mini-value" id="stat-monthly-rate">0%</div>
+          </div>
+          <div class="stat-mini">
+            <div class="stat-mini-label">Most Consistent Category</div>
+            <div class="stat-mini-value" style="font-size:18px" id="stat-top-cat">-</div>
+          </div>
+          <div class="stat-mini">
+            <div class="stat-mini-label">Avg. Daily Focus Time</div>
+            <div class="stat-mini-value" style="font-size:18px" id="stat-avg-focus">-</div>
+          </div>
+          <div class="stat-mini">
+            <div class="stat-mini-label">Longest Deep Work</div>
+            <div class="stat-mini-value" style="font-size:16px" id="stat-longest-session">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PAGE: GOALS
+    ======================================== -->
+    <section id="page-goals" class="page-section hidden">
+      <div class="page-wrapper">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+          <h1 class="page-title" style="margin-bottom:0">Goals</h1>
+          <button class="btn btn-primary" onclick="openAddGoalModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Goal
+          </button>
+        </div>
+        <div id="goals-list" style="max-width:700px"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="social-footer">
+      <a href="#" title="X/Twitter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" title="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" title="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <span class="copyright">© Mahasiswa Teknik</span>
+    </footer>
+  </div><!-- /main-content -->
+</div><!-- /app-layout -->
+
+<!-- ========================================
+     MODALS
+======================================== -->
+
+<!-- Add Activity Modal (Dashboard) -->
+<div class="modal-overlay" id="modal-add-activity" onclick="if(event.target===this)closeAddActivityModal()">
+  <div class="modal">
+    <div class="modal-title">Add New Activity <button class="modal-close" onclick="closeAddActivityModal()">×</button></div>
+    <div class="form-group">
+      <label class="form-label">Activity Name</label>
+      <input class="form-input" id="new-act-name" placeholder="e.g. Study Calculus" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select" id="new-act-cat">
+        <option value="academic">Academic</option>
+        <option value="physical">Physical</option>
+        <option value="social">Social</option>
+        <option value="personal">Personal</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="saveNewActivity()">Save Activity</button>
+  </div>
+</div>
+
+<!-- Add Instant Activity Modal (Daily Log) -->
+<div class="modal-overlay" id="modal-instant-activity" onclick="if(event.target===this)closeAddInstantModal()">
+  <div class="modal">
+    <div class="modal-title">Log Activity <button class="modal-close" onclick="closeAddInstantModal()">×</button></div>
+    <div class="form-group">
+      <label class="form-label">Activity</label>
+      <select class="form-select" id="instant-act-select"></select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Start Time</label>
+        <input class="form-input" id="instant-start" type="time" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">End Time</label>
+        <input class="form-input" id="instant-end" type="time" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Note (optional)</label>
+      <input class="form-input" id="instant-note" placeholder="What did you accomplish?" />
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="saveInstantActivity()">Log Activity</button>
+  </div>
+</div>
+
+<!-- Add Goal Modal -->
+<div class="modal-overlay" id="modal-add-goal" onclick="if(event.target===this)closeAddGoalModal()">
+  <div class="modal">
+    <div class="modal-title">Add New Goal <button class="modal-close" onclick="closeAddGoalModal()">×</button></div>
+    <div class="form-group">
+      <label class="form-label">Goal Name</label>
+      <input class="form-input" id="goal-name" placeholder="e.g. Learn Python" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Target Amount</label>
+        <input class="form-input" id="goal-target" type="number" placeholder="100" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Unit</label>
+        <input class="form-input" id="goal-unit" placeholder="sessions, books..." />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Deadline</label>
+        <input class="form-input" id="goal-deadline" type="date" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="goal-category">
+          <option value="academic">Academic</option>
+          <option value="physical">Physical</option>
+          <option value="social">Social</option>
+          <option value="personal">Personal</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="saveNewGoal()">Save Goal</button>
+  </div>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="js/store.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/dailylog.js"></script>
+<script src="js/statistics.js"></script>
+<script src="js/goals.js"></script>
+
+<script>
+  // Init week label
+  document.addEventListener('DOMContentLoaded', () => {
+    const now = new Date();
+    const mon = new Date(now);
+    mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    const sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+    const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const el = document.getElementById('dash-week-label');
+    if (el) el.textContent = `${fmt(mon)} - ${fmt(sun)}, ${now.getFullYear()}`;
+
+    // Also build bar for dashboard Activity Distribution
+    buildDashActivityBar();
+  });
+
+  let dashBarChart;
+  function buildDashActivityBar() {
+    const actDefs = PT.store.get('activities_def', []);
+    const weekChecks = PT.store.get('week_checks', {});
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+    const catDays = { academic: new Array(7).fill(0), physical: new Array(7).fill(0), social: new Array(7).fill(0), personal: new Array(7).fill(0) };
+    const totals = new Array(7).fill(0);
+
+    actDefs.forEach(act => {
+      const row = weekChecks[act.id] || {};
+      days.forEach((d, i) => {
+        if (row[d]) { catDays[act.category][i] += 2; totals[i] += 2; }
+      });
+    });
+
+    const ctx = document.getElementById('chart-dist-dash');
+    if (!ctx) return;
+    if (dashBarChart) dashBarChart.destroy();
+
+    dashBarChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: days,
+        datasets: [
+          { label: 'academic', data: catDays.academic, backgroundColor: '#1a3a8f', borderRadius: 3, stack: 'a' },
+          { label: 'physical', data: catDays.physical, backgroundColor: '#2abfbf', borderRadius: 3, stack: 'a' },
+          { label: 'social', data: catDays.social, backgroundColor: '#4f7af8', borderRadius: 3, stack: 'a' },
+          { label: 'personal', data: catDays.personal, backgroundColor: '#b0c4ef', borderRadius: 3, stack: 'a' },
+          { label: 'Total tracked', data: totals, type: 'line', borderColor: '#cccccc', borderWidth: 1.5, pointRadius: 2, fill: false, tension: 0.4, stack: undefined },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true, position: 'bottom', labels: { font: { family: 'Outfit', size: 10 }, padding: 10, boxWidth: 10 } },
+          tooltip: { mode: 'index', backgroundColor: '#0d1f4c' }
+        },
+        scales: {
+          x: { ticks: { color: '#5a6a8a', font: { family: 'Outfit', size: 10 } }, grid: { display: false } },
+          y: { ticks: { color: '#9aaccc', font: { family: 'Outfit', size: 10 } }, grid: { color: '#e8ecf5' }, stacked: true }
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
